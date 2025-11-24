@@ -1,0 +1,1670 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        #demo:hover {
+            color: red;
+        }
+
+        #demo1:hover {
+            color: red;
+        }
+
+        #demo2:hover {
+            color: red;
+        }
+
+        #demo3:hover {
+            color: red;
+        }
+
+        #demo4:hover {
+            color: red;
+        }
+
+        .width {
+            height: 600px !important;
+        }
+
+        .feature-box {
+            background: #f8f9fa;
+            padding: 30px 10px;
+            border-right: 1px solid #ddd;
+            text-align: center;
+            height: 100%;
+        }
+
+        .feature-box:last-child {
+            border-right: none;
+        }
+
+        .feature-box img {
+            width: 36px;
+            margin-bottom: 12px;
+            opacity: 0.9;
+        }
+
+        .feature-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+        }
+
+        .feature-sub {
+            font-size: 13px;
+            color: #777;
+        }
+
+        @media (max-width: 768px) {
+            .feature-box {
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .feature-box:last-child {
+                border-bottom: none;
+            }
+        }
+
+        /*eed od feature*/
+        .category-box {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            height: 100%;
+        }
+
+        .category-box img {
+            width: 100%;
+            height: 220px;
+            object-fit: auto;
+            border-radius: 12px;
+        }
+
+        /* Dark gradient overlay */
+        .category-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7));
+            border-radius: 12px;
+        }
+
+        .category-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 20;
+            background: white;
+            color: black;
+            border: none;
+            font-weight: 600;
+            border-radius: 20px;
+            padding: 6px 16px;
+            font-size: 14px;
+        }
+
+        /* Mobile responsive image height */
+        @media (max-width: 768px) {
+            .category-box img {
+                height: 160px;
+            }
+        }
+
+        .category-box {
+            position: relative;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: 0.4s ease;
+            background: #fff;
+        }
+
+        /* IMAGE STYLE */
+        .category-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s ease;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7));
+        }
+
+        /* HOVER EFFECT (Zoom + Shadow) */
+        .category-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-box:hover img {
+            transform: scale(1.07);
+        }
+
+        /* CATEGORY BUTTON */
+        .category-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #ff0000;
+            color: #fff;
+            font-size: 14px;
+            padding: 6px 14px;
+            border: none;
+            border-radius: 20px;
+            transition: 0.3s ease;
+        }
+
+        /* BUTTON HOVER */
+        .category-btn:hover {
+            background: #000;
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+
+        /* RESPONSIVE FIX */
+        @media (max-width: 576px) {
+            .category-btn {
+                font-size: 12px;
+                padding: 4px 10px;
+            }
+        }
+
+
+        /*-----------------------*/
+
+        .category-menu {
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .category-menu a:hover {
+            color: red;
+        }
+
+        .category-menu a {
+            display: inline-block;
+            padding: 10px 15px;
+            margin-right: 15px;
+            font-weight: 600;
+            color: #444;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+        }
+
+        .category-menu a.active {
+            color: #e4002b;
+            border-bottom: 2px solid #e4002b;
+        }
+
+
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 15px;
+            background: #fff;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7));
+        }
+
+        .product-card img {
+            width: 70%;
+            border-radius: 10px;
+
+        }
+
+        .price {
+            color: #d62828;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /*diliver*/
+
+        /* FEATURE BOX MAIN STYLE */
+        .feature-box {
+            text-align: center;
+            padding: 25px 10px;
+            border: 2px solid #ececec;
+            border-radius: 12px;
+            background: #ffffff;
+            transition: 0.4s ease;
+            cursor: pointer;
+        }
+
+        /* ICON STYLE */
+        .feature-box img {
+            width: 60px;
+            height: 60px;
+            transition: 0.4s ease;
+        }
+
+        /* TITLE */
+        .feature-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 10px;
+            color: #111;
+        }
+
+        /* SUBTITLE */
+        .feature-sub {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* HOVER EFFECT */
+        .feature-box:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.15);
+            border-color: #ff0000;
+        }
+
+        /* ICON HOVER ANIMATION */
+        .feature-box:hover img {
+            transform: scale(1.15) rotate(-5deg);
+        }
+
+        /* RESPONSIVE TIGHT SPACING FOR MOBILE */
+        @media (max-width: 576px) {
+            .feature-title {
+                font-size: 16px;
+            }
+
+            .feature-sub {
+                font-size: 13px;
+            }
+
+            .feature-box {
+                padding: 20px 5px;
+            }
+        }
+
+
+        /*top selling*/
+
+        .category-menu {
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .category-menu a:hover {
+            color: red;
+        }
+
+        .category-menu a {
+            display: inline-block;
+            padding: 10px 15px;
+            margin-right: 15px;
+            font-weight: 600;
+            color: #444;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+        }
+
+        .category-menu a.active {
+            color: #e4002b;
+            border-bottom: 2px solid #e4002b;
+        }
+
+
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 15px;
+            background: #fff;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7));
+        }
+
+        .product-card img {
+            width: 70%;
+            border-radius: 10px;
+
+        }
+
+        .price {
+            color: #d62828;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /*our brand*/
+
+        /* BRAND TITLE */
+        .brand-heading {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #655656;
+            letter-spacing: 2px;
+        }
+
+        /* BRAND IMAGE BOX */
+        .brand-box {
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            transition: 0.3s ease;
+            background: #fff;
+        }
+
+        /* IMAGE STYLE */
+        .brand-box img {
+            width: 100%;
+            height: 100%;
+            transition: 0.4s ease;
+
+        }
+
+        /* HOVER EFFECT */
+        .brand-box:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+            border-color: #ff0000;
+        }
+
+        .brand-box:hover img {
+            transform: scale(1.1);
+        }
+
+        /* MOBILE */
+        @media (max-width: 576px) {
+            .brand-heading {
+                font-size: 26px;
+            }
+        }
+
+        /*About powermax*/
+
+        .about-section {
+            background: url(img/gym.jpg) no-repeat center center/cover;
+            padding: 120px 0;
+            /* Desktop height */
+            color: white;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            .about-section {
+                padding: 60px 20px;
+                /* Smaller height for mobile */
+                text-align: center;
+                /* Center text on mobile */
+            }
+
+            .about-section img {
+                margin-top: 20px;
+                width: 90%;
+
+            }
+        }
+
+
+        /*  end About powermax*/
+
+        /*--------------Hear What Our Clients Are Saying*/
+
+        .testimonial-heading {
+            font-size: 38px;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+
+        .testimonial-img {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+        }
+
+
+        .testimonial-text {
+            font-size: 17px;
+            max-width: 700px;
+            margin: 0 auto 15px;
+            line-height: 1.6;
+            color: #444;
+        }
+
+        .testimonial-name {
+            font-weight: 700;
+            margin-top: 5px;
+            font-size: 18px;
+        }
+
+        @media (max-width: 768px) {
+            .testimonial-heading {
+                font-size: 28px;
+            }
+
+            .testimonial-text {
+                font-size: 15px;
+                padding: 0 20px;
+            }
+
+            .testimonial-img {
+                width: 70px;
+                height: 70px;
+            }
+        }
+
+        /*-------------end----------------*/
+
+        /*Hear What Our Clients Are Saying*/
+
+        .category-menu {
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .category-menu a:hover {
+            color: red;
+        }
+
+        .category-menu a {
+            display: inline-block;
+            padding: 10px 15px;
+            margin-right: 15px;
+            font-weight: 600;
+            color: #444;
+            text-decoration: none;
+            border-bottom: 2px solid transparent;
+        }
+
+        .category-menu a.active {
+            color: #e4002b;
+            border-bottom: 2px solid #e4002b;
+        }
+
+
+        .product-card {
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 15px;
+            background: #fff;
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7));
+        }
+
+        .product-card img {
+            width: 70%;
+            border-radius: 10px;
+
+        }
+
+        .price {
+            color: #d62828;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        /*-------------footer------------------------*/
+
+
+        /* Full-width footer background */
+        .footer-bg {
+            background: #111;
+            /* Change color here if needed */
+            width: 100%;
+        }
+
+        /* Divider lines between columns */
+        @media (min-width: 992px) {
+            .footer-col {
+                border-right: 1px solid rgba(255, 255, 255, 0.2);
+                padding-right: 20px;
+            }
+
+            .footer-col:last-child {
+                border-right: none;
+            }
+        }
+
+        /* Footer list spacing */
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        /* Hover effect */
+        .footer-links li a:hover {
+            color: #f60808;
+            text-decoration: underline;
+        }
+
+        /*--------------------------footer------------------*/
+
+
+
+
+        /*end Hear What Our Clients Are Saying */
+    </style>
+</head>
+
+<body>
+    <section class="container-fluid" id="main-header">
+        <section class="container-fluid" id="header">
+            <section class="container">
+                <div class="row">
+                    <div class="col-12">
+                        <nav class="navbar navbar-expand-lg bg-body-tertiary">
+                            <div class="container-fluid">
+                                <a class="navbar-brand" href="index.html"><img
+                                        src="https://www.powermaxfitness.net/storage/website_logo.svg" width="300px"
+                                        class="img-fluid" alt=""></a>
+                                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                                    aria-expanded="false" aria-label="Toggle navigation">
+                                    <span class="navbar-toggler-icon"></span>
+                                </button>
+                                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                                    <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+
+
+
+
+                                        <li class="nav-item dropdown">
+                                            <a class="nav-link dropdown-toggle" id="demo" href="#" role="button"
+                                                data-bs-toggle="dropdown" aria-expanded="false">
+                                                Home Use
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item" href="#">Treadmills</a></li>
+                                                <li><a class="dropdown-item" href="#">Exerciese Bikes</a></li>
+                                                <li>
+                                                    <hr class="dropdown-divider">
+                                                </li>
+                                                <li><a class="dropdown-item" href="#">Multi Gyms</a></li>
+                                            </ul>
+                                        </li>
+
+
+
+
+                                        <li class="nav-item dropdown">
+                                            <a class="nav-link dropdown-toggle" id="demo1" href="#" role="button"
+                                                data-bs-toggle="dropdown" aria-expanded="false">
+                                                Commercial Use
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item" href="#">Commercial cardio</a></li>
+                                                <li><a class="dropdown-item" href="#">stength</a></li>
+                                                <li>
+                                                    <hr class="dropdown-divider">
+                                                </li>
+                                                <li><a class="dropdown-item" href="#">Multi Gyms</a></li>
+                                            </ul>
+                                        </li>
+
+
+                                        <li class="nav-item dropdown">
+                                            <a class="nav-link dropdown-toggle" id="demo2" href="#" role="button"
+                                                data-bs-toggle="dropdown" aria-expanded="false">
+                                                MASSAGERS
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item" href="#">Massage chair</a></li>
+                                                <li><a class="dropdown-item" href="#">leg and foot massage</a></li>
+                                                <li>
+                                                    <hr class="dropdown-divider">
+                                                </li>
+                                                <li><a class="dropdown-item" href="#">viabrater chair</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="nav-item dropdown">
+                                            <a class="nav-link dropdown-toggle" href="#" id="demo3" role="button"
+                                                data-bs-toggle="dropdown" aria-expanded="false">
+                                                OTHERS
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item" href="#">Weight scales</a></li>
+                                                <li><a class="dropdown-item" href="#">Mats</a></li>
+                                                <li>
+                                                    <hr class="dropdown-divider">
+                                                </li>
+                                                <li><a class="dropdown-item" href="#">Something else here</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="nav-item">
+                                            <a class="nav-link" href="#" id="demo4">Celebrities</a>
+                                        </li>
+
+                                    </ul>
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <i class="fa-solid fa-cart-arrow-down"></i>
+                                    <i class="fa-solid fa-circle-heart"></i>
+
+
+                                    <!--<form class="d-flex" role="search">
+                                        <input class="form-control me-2" type="search" placeholder="Search"
+                                            aria-label="Search" />
+                                        <button class="btn btn-outline-success" type="submit">Search</button>
+                                    </form>--->
+
+                                </div>
+                            </div>
+                        </nav>
+
+                    </div>
+                </div>
+            </section>
+
+        </section><!----end of header------->
+
+
+        <section class="container-fluid" id="hero">
+            <div class="row">
+                <div class="col-12">
+                    <div id="carouselExample" class="carousel slide">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="img/PUB-96-Web-Banner-1600-640.jpg" class="d-block w-100 width" alt="...">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/PDA-40-WEB.jpg" class="d-block w-100 width" alt="...">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/WALKPAD-2.jpg" class="d-block w-100 width" alt="...">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="img/CELEB-WEB.jpg" class="d-block w-100 width" alt="...">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselExample"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section><!-----end of hero-->
+
+        <div class="container-fluid px-0">
+            <div class="row gx-0">
+
+                <!-- Certified Products -->
+                <div class="col-6 col-md-3">
+                    <div class="feature-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/992/992700.png" alt="Certified Products">
+                        <div class="feature-title">Certified</div>
+                        <div class="feature-sub">Products</div>
+                    </div>
+                </div>
+
+                <!-- Commercial Gym Setup Package -->
+                <div class="col-6 col-md-3">
+                    <div class="feature-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/709/709699.png" alt="Commercial Setup">
+                        <div class="feature-title">Commercial</div>
+                        <div class="feature-sub">Gym Setup Package</div>
+                    </div>
+                </div>
+
+                <!-- Download Product Catalogue -->
+                <div class="col-6 col-md-3">
+                    <div class="feature-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1250/1250615.png" alt="Download Catalogue">
+                        <div class="feature-title">Download</div>
+                        <div class="feature-sub">Product Catalogue</div>
+                    </div>
+                </div>
+
+                <!-- Support / Hassle-Free Support -->
+                <div class="col-6 col-md-3">
+                    <div class="feature-box">
+                        <img src="https://cdn-icons-png.flaticon.com/512/1827/1827370.png" alt="Support">
+                        <div class="feature-title">Support</div>
+                        <div class="feature-sub">Hassle Free Support</div>
+                    </div>
+                </div>
+
+            </div>
+        </div><!-----end of certificate-------------------------->
+
+        <div class="container py-4">
+
+            <h3 class="fw-bold mb-2">Discover Your Favorites</h3>
+            <h5 class="text-muted mb-4">Explore by Category</h5>
+
+            <div class="row g-3">
+
+                <!-- LEFT BIG TREADMILL -->
+                <div class="col-lg-6">
+                    <div class="category-box">
+                        <button class="category-btn">Treadmills</button>
+                        <img src="img/MAIN.png" alt="">
+                        <div class="category-overlay"></div>
+                    </div>
+                </div>
+
+                <!-- RIGHT 2x2 GRID -->
+                <div class="col-lg-6">
+
+                    <div class="row g-3">
+
+                        <div class="col-6">
+                            <div class="category-box">
+                                <button class="category-btn">Multi Gym</button>
+                                <img src="img/mai2.png" alt="">
+                                <div class="category-overlay"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="category-box">
+                                <button class="category-btn">ROWER</button>
+                                <img src="img/ROWER_.png" alt="">
+                                <div class="category-overlay"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="category-box">
+                                <button class="category-btn">Ellipticals</button>
+                                <img src="img/ELIPATICAL_.png" alt="">
+                                <div class="category-overlay"></div>
+                            </div>
+                        </div>
+
+                        <div class="col-6">
+                            <div class="category-box">
+                                <button class="category-btn">Massage Chair</button>
+                                <img src="img/MASSAGE-CHAIR-2.png" alt="">
+                                <div class="category-overlay"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="container py-4">
+
+            <!-- TOP 4 IMAGES -->
+            <div class="row g-3">
+
+                <div class="col-md-3 col-6">
+                    <div class="category-box">
+                        <button class="category-btn">Weight Scales</button>
+                        <img src="img/WEIGHT-SCales_.png">
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="category-box">
+                        <button class="category-btn">Exercise Bikes</button>
+                        <img src="img/eletric ike.png">
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="category-box">
+                        <button class="category-btn">Weight & Bars</button>
+                        <img src="img/Dummbal.png">
+                    </div>
+                </div>
+
+                <div class="col-md-3 col-6">
+                    <div class="category-box">
+                        <button class="category-btn">Cardio</button>
+                        <img src="img/Commircal-cardio.png">
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- GAP -->
+            <div class="my-3"></div>
+
+            <!-- BOTTOM 3 IMAGES -->
+            <div class="row g-3">
+
+                <div class="col-md-4 col-12">
+                    <div class="category-box">
+                        <button class="category-btn">Crossfit 360</button>
+                        <img src="img/Crosfit-360.png">
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-12">
+                    <div class="category-box">
+                        <button class="category-btn">Digital Stabilizers</button>
+                        <img src="img/digital.png">
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-12">
+                    <div class="category-box">
+                        <button class="category-btn">Strength</button>
+                        <img src="img/STRENGTH.png">
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!---------------------------------------------->
+
+        <body class="p-4">
+
+            <h3 class="fw-bold mb-2">Discover the Latest Additions</h3>
+            <h5 class="text-muted mb-4">Product Category</h5>
+
+            <div class="category-menu mb-4">
+                <a href="#" class="active">Treadmills</a>
+                <a href="#">Crossfit 360</a>
+                <a href="#">Exercise Bikes</a>
+                <a href="#">Elliptical Cross Trainers</a>
+                <a href="#">Multi Gyms</a>
+            </div>
+
+            <div id="productSlider" class="carousel slide" data-bs-ride="carousel">
+
+                <div class="carousel-inner">
+
+                    <!-- Slide 1 -->
+                    <div class="carousel-item active">
+                        <div class="row g-3">
+
+                            <div class="col-md-4">
+                                <div class="product-card">
+                                    <img src="img/TDM-96B-01-thumb.png">
+                                    <h5 class="mt-2">Treadmill TX-100</h5>
+                                    <p class="price">₹45,999</p>
+                                    <button class="btn btn-dark w-100">Shop Now</button>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="product-card">
+                                    <img src="img/TDM-96M-thumb.png">
+                                    <h5 class="mt-2">Exercise Bike X50</h5>
+                                    <p class="price">₹12,499</p>
+                                    <button class="btn btn-dark w-100">Shop Now</button>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="product-card">
+                                    <img src="img/TDM-97-01-thumb.png">
+                                    <h5 class="mt-2">Elliptical 400E</h5>
+                                    <p class="price">₹29,500</p>
+                                    <button class="btn btn-dark w-100">Shop Now</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="carousel-item">
+                        <div class="row g-3">
+
+                            <div class="col-md-4">
+                                <div class="product-card">
+                                    <img src="img/1080X1080-thumb.png">
+                                    <h5 class="mt-2">Multi Gym Pro 350</h5>
+                                    <p class="price">₹35,999</p>
+                                    <button class="btn btn-dark w-100">Shop Now</button>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="product-card">
+                                    <img src="img/TDM-97-01-thumb.png">
+                                    <h5 class="mt-2">Crossfit Rack 360</h5>
+                                    <p class="price">₹55,000</p>
+                                    <button class="btn btn-dark w-100">Shop Now</button>
+                                </div>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div class="product-card">
+                                    <img src="img/TDM-97-01-thumb.png">
+                                    <h5 class="mt-2">Massager Chair M50</h5>
+                                    <p class="price">₹24,999</p>
+                                    <button class="btn btn-dark w-100">Shop Now</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Controls -->
+                <button class="carousel-control-prev" type="button" data-bs-target="#productSlider"
+                    data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#productSlider"
+                    data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+
+            </div>
+
+
+            <!----------------------------diliver----------------------->
+            <div class="container-fluid px-0">
+                <div class="row gx-0">
+
+                    <!-- Certified Products -->
+                    <div class="col-6 col-md-3">
+                        <div class="feature-box">
+                            <img src="img/location-(3).png" alt="Certified Products">
+                            <div class="feature-title">On-Site Service Available Across India</div>
+                        </div>
+                    </div>
+
+                    <!-- Commercial Gym Setup Package -->
+                    <div class="col-6 col-md-3">
+                        <div class="feature-box">
+                            <img src="img/high-quality (1).png" alt="Commercial Setup">
+                            <div class="feature-title">Guaranteed Quality With CE, GS, And ROHS Certifiedl</div>
+                        </div>
+                    </div>
+
+                    <!-- Download Product Catalogue -->
+                    <div class="col-6 col-md-3">
+                        <div class="feature-box">
+                            <img src="img/free-shipping.png" alt="Download Catalogue">
+                            <div class="feature-title">Free Delivery, Swift And Hassle-Free Shipping</div>
+
+                        </div>
+                    </div>
+
+                    <!-- Support / Hassle-Free Support -->
+                    <div class="col-6 col-md-3">
+                        <div class="feature-box">
+                            <img src="img/India_Silhouette_52x52.png" alt="Support">
+                            <div class="feature-title">Nationwide Service Network On site service anywhere in India
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div><!-----end of certificate-------------------------->
+
+
+            <!----------------------------------top selling------------------->
+
+            <body class="p-4">
+
+                <h3 class="fw-bold mb-2">Trending In</h3>
+                <h5 class="text-muted mb-4">TOP SELLING</h5>
+
+                <div class="category-menu mb-4">
+                    <a href="#" class="active">Popular</a>
+                    <a href="#">New Launch </a>
+                    <a href="#">Hot Selling</a>
+                    <a href="#">Offer</a>
+
+                </div>
+
+                <div id="productSlider" class="carousel slide" data-bs-ride="carousel">
+
+                    <div class="carousel-inner">
+
+                        <!-- Slide 1 -->
+                        <div class="carousel-item active">
+                            <div class="row g-3">
+
+                                <div class="col-md-4">
+                                    <div class="product-card">
+                                        <img src="img/TDM-96B-01-thumb.png">
+                                        <h5 class="mt-2">Treadmill TX-100</h5>
+                                        <p class="price">₹45,999</p>
+                                        <button class="btn btn-dark w-100">Shop Now</button>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="product-card">
+                                        <img src="img/TDM-96M-thumb.png">
+                                        <h5 class="mt-2">Exercise Bike X50</h5>
+                                        <p class="price">₹12,499</p>
+                                        <button class="btn btn-dark w-100">Shop Now</button>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="product-card">
+                                        <img src="img/TDM-97-01-thumb.png">
+                                        <h5 class="mt-2">Elliptical 400E</h5>
+                                        <p class="price">₹29,500</p>
+                                        <button class="btn btn-dark w-100">Shop Now</button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="carousel-item">
+                            <div class="row g-3">
+
+                                <div class="col-md-4">
+                                    <div class="product-card">
+                                        <img src="img/1080X1080-thumb.png">
+                                        <h5 class="mt-2">Multi Gym Pro 350</h5>
+                                        <p class="price">₹35,999</p>
+                                        <button class="btn btn-dark w-100">Shop Now</button>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="product-card">
+                                        <img src="img/TDM-97-01-thumb.png">
+                                        <h5 class="mt-2">Crossfit Rack 360</h5>
+                                        <p class="price">₹55,000</p>
+                                        <button class="btn btn-dark w-100">Shop Now</button>
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="product-card">
+                                        <img src="img/TDM-97-01-thumb.png">
+                                        <h5 class="mt-2">Massager Chair M50</h5>
+                                        <p class="price">₹24,999</p>
+                                        <button class="btn btn-dark w-100">Shop Now</button>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Controls -->
+                    <button class="carousel-control-prev" type="button" data-bs-target="#productSlider"
+                        data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#productSlider"
+                        data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+
+                </div>
+
+
+                <!---------------Our Brand----------------------------->
+                <div class="container text-center my-5">
+
+
+                    <h2 class="brand-heading">OUR BRAND</h2>
+
+                    <div class="container text-center">
+                        <div class="row align-items-start">
+                            <div class="col">
+                                <img src="img/Indulge.png" alt="">
+                            </div>
+                            <div class="col">
+                                <img src="img/VOSTA-withoutbackground.png" alt="">
+                            </div>
+                            <div class="col">
+                                <img src="img/LOGO.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+
+                    <br>
+
+
+
+
+
+
+                    <!---------------------  /*celebrity themselves*/---------------->
+
+                    <body class="bg-dark text-white">
+
+                        <div class="container-fluid">
+                            <div class="row">
+                                <div class="col-12 text-start ps-4 pt-4">
+                                    <h6 class="mb-0">Hear it from the</h6>
+                                    <h2 class="fw-bold">celebrity themselves</h2>
+                                </div>
+                            </div>
+
+                    </body>
+
+
+                    <div id="productSlider" class="carousel slide" data-bs-ride="carousel">
+
+                        <div class="carousel-inner">
+
+                            <!-- Slide 1 -->
+                            <div class="carousel-item active">
+                                <div class="row g-3">
+
+                                    <div class="col-md-4">
+                                        <div class="product-card">
+                                            <img src="img/Shilpa-Shetty.png">
+                                            <button class="btn btn-dark w-100">Shilpa-Shetty</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="product-card">
+                                            <img src="img/so.png">
+                                            <button class="btn btn-dark w-100"> sonu sood</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="product-card">
+                                            <img src="img/ra.png">
+                                            <button class="btn btn-dark w-100">Ram kapoor</button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <!-- Slide 2 -->
+                            <div class="carousel-item">
+                                <div class="row g-3">
+
+                                    <div class="col-md-4">
+                                        <div class="product-card">
+                                            <img src="img/Arjun-Kapoor.png">
+                                            <button class="btn btn-dark w-100">Arjun-Kapoor</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="product-card">
+                                            <img src="img/malaika arora.png">
+                                            <button class="btn btn-dark w-100">malaika arora</button>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        <div class="product-card">
+                                            <img src="img/Huma-Qureshi.png">
+
+                                            <button class="btn btn-dark w-100">Huma-Qureshi</button>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Controls -->
+                        <button class="carousel-control-prev" type="button" data-bs-target="#productSlider"
+                            data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#productSlider"
+                            data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+
+                    </div>
+
+
+
+
+
+
+
+                    <!------------------------------------  End celebrity themselves*/--------------------------->
+
+                    <!------------------------------Our brand proudly appeared on------------------------------->
+
+
+                    <div class="container text-center my-5">
+
+                        <!-- OUR BRAND TITLE -->
+                        <p>Making Waves Across Platforms</p>
+                        <h2 class="brand-heading">Our brand proudly appeared on</h2>
+
+                        <div class="container text-center">
+                            <div class="row align-items-start">
+                                <div class="col">
+                                    <img src="img/economictimes.jpg" alt="">
+                                </div>
+                                <div class="col">
+                                    <img src="img/hindustantimes.jpg" alt="">
+                                </div>
+                                <div class="col">
+                                    <img src="img/midday-logo.jpg" alt="">
+                                </div>
+
+                                <div class="col">
+                                    <img src="img/outlook.jpg" alt="">
+                                </div>
+
+                                <div class="col">
+                                    <img src="img/the-india-saga.jpg" alt="">
+                                </div>
+
+
+                            </div>
+                        </div>
+
+
+
+
+                        <!---------------About powermax--------------------------->
+
+                        <div class="about-section">
+                            <div class="container">
+                                <div class="row align-items-center">
+
+                                    <!-- LEFT SIDE TEXT -->
+                                    <div class="col-md-7">
+                                        <h2 class="fw-bold mb-3">ABOUT POWERMAX</h2>
+
+                                        <p>
+                                            Powermax offers a wide range of fitness products for home and commercial use
+                                            including
+                                            treadmills, bikes, ellipticals, and strength equipment. We also provide gym
+                                            accessories
+                                            such as racks, scales, and ropes.
+                                        </p>
+
+                                        <p>
+                                            We specialize in commercial gym setup and serve corporate firms, hotels,
+                                            schools, and
+                                            residential buildings with global presence in Dubai, UK, Australia, and
+                                            more.
+                                        </p>
+                                    </div>
+
+                                    <!-- RIGHT SIDE IMAGE -->
+                                    <div class="col-md-5 text-center">
+                                        <img src="img/WhatsApp-Image-2025-03-28-at-12.33.00_dedefa21.jpg"
+                                            class="img-fluid rounded shadow" alt="Certificate">
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+            </body>
+
+            <br>
+
+
+
+
+            <!----------------KNOW ABOUT TREADMILL ONLINE IN INDIA-------------------->
+
+            <body class="bg-light">
+
+                <div class="container py-5">
+                    <div class="row align-items-center">
+
+                        <!-- LEFT SIDE IMAGE -->
+                        <div class="col-md-6 text-center mb-4 mb-md-0">
+                            <img src="img/ii.jpeg" class="img-fluid" height="50%" alt="Treadmill Image">
+                        </div>
+
+                        <!-- RIGHT SIDE CONTENT -->
+                        <div class="col-md-6">
+
+                            <!-- HEADING AT TOP -->
+                            <h2 class="fw-bold mb-4">KNOW ABOUT TREADMILL ONLINE IN INDIA</h2>
+
+                            <!-- PARAGRAPHS -->
+                            <p>
+                                Treadmills are one of the most popular fitness machines, helping individuals stay fit
+                                and active from the comfort of their homes. Whether you want to walk, jog, or run,
+                                a treadmill provides a consistent and convenient workout option anytime you need it.
+                            </p>
+
+                            <p>
+                                In today’s fast-paced world, health and fitness have become a top priority. For people
+                                who cannot go outdoors or to crowded gyms, treadmills offer the perfect solution to
+                                maintain their daily exercise routine.
+                            </p>
+
+                            <p>
+                                Powermax offers a wide range of treadmills designed with advanced features such as
+                                powerful motors, shock absorption technology, LED displays, heart rate sensors, and
+                                multiple preset workout programs.
+                            </p>
+
+                            <p>
+                                Whether you're a beginner or a fitness enthusiast, Powermax treadmills help you keep
+                                track of your fitness journey with ease and confidence.
+                            </p>
+
+                            <!-- RED BUTTON -->
+                            <a href="#" class="btn btn-danger px-4 py-2 mt-3 fw-bold">KNOW MORE</a>
+
+                        </div>
+
+                    </div>
+                </div>
+
+            </body>
+
+            <!--------------Hear What Our Clients Are Saying-------------->
+
+            <body>
+
+
+                <section class="testimonial-section py-5">
+                    <div class="container text-center">
+                        <h2 class="testimonial-heading">Hear What Our Clients Are Saying</h2>
+                    </div>
+
+
+                    <div id="feedbackCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2500">
+                        <div class="carousel-inner">
+
+
+                            <div class="carousel-item active">
+                                <div class="container text-center">
+                                    <img src="img/p3.avif" class="testimonial-img" alt="">
+                                    <p class="testimonial-text">
+                                        Using Powermax treadmill has been a game-changer! It's strong,
+                                        durable, smooth and perfect for daily workouts.
+                                    </p>
+                                    <h5 class="testimonial-name">Aradhana Sharma</h5>
+                                </div>
+                            </div>
+
+
+                            <div class="carousel-item">
+                                <div class="container text-center">
+                                    <img src="img/p2.jpg" class="testimonial-img" alt="">
+                                    <p class="testimonial-text">
+                                        This treadmill helped me stay active even on busy days.
+                                        No excuses—just perfect home fitness.
+                                    </p>
+                                    <h5 class="testimonial-name">Arjun Kapoor</h5>
+                                </div>
+                            </div>
+
+
+                            <div class="carousel-item">
+                                <div class="container text-center">
+                                    <img src="img/p.avif" class="testimonial-img" alt="">
+                                    <p class="testimonial-text">
+                                        Truly amazing performance! The quality, the feel,
+                                        everything is perfect for home use.
+                                    </p>
+                                    <h5 class="testimonial-name">Abrar Qazi</h5>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+
+                <br>
+
+
+
+
+
+
+
+
+                <!-----------Hear What Our Clients Are Saying------------->
+
+
+
+                <h3 class="fw-bold mb-2">EQUIPMENT USED BY</h3>
+                <h5 class="text-muted mb-4">Delivering Solutions That Matter</h5>
+
+                <div id="productSlider" class="carousel slide" data-bs-ride="carousel">
+
+                    <div class="carousel-inner">
+
+                        <!-- Slide 1 -->
+                        <div class="carousel-item active">
+                            <div class="row g-3">
+
+                                <div class="col-md-4">
+                                    <div class="product-card">
+                                        <img src="img/1.jpg">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="product-card">
+                                        <img src="img/2.jpg">
+
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="product-card">
+                                        <img src="img/3.jpg">
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Slide 2 -->
+                        <div class="carousel-item">
+                            <div class="row g-3">
+
+                                <div class="col-md-4">
+                                    <div class="product-card">
+                                        <img src="img/4.jpg">
+
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="product-card">
+                                        <img src="img/5.jpg">
+
+                                    </div>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <div class="product-card">
+                                        <img src="img/6.jpg">
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Controls -->
+                    <button class="carousel-control-prev" type="button" data-bs-target="#productSlider"
+                        data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#productSlider"
+                        data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+
+                </div>
+
+
+
+                <!-----------end Hear What Our Clients Are Saying-------------------------------->
+
+                <br>
+
+
+                <!--------------sign up and stay ahead with our fitness equipment----------->
+
+                <h3 class="fw-bold mb-2">Take the first step towards a healthier you</h3>
+                <h5 class="text-muted mb-4">sign up and stay ahead with our fitness equipment</h5>
+
+
+                <div class="mb-3 row">
+                    <label for="staticEmail" class="col-sm-2 col-form-label">Email</label>
+                    <div class="col-sm-10">
+                        <input type="text" readonly class="form-control-plaintext" id="staticEmail"
+                            value="email@example.com">
+                    </div>
+                </div>
+                <div class="mb-3 row">
+                    <label for="inputPassword" class="col-sm-2 col-form-label">Password</label>
+                    <div class="col-sm-10">
+                        <input type="password" class="form-control" id="inputPassword">
+                    </div>
+                </div>
+
+
+                <!--------------- end sign up and stay ahead with our fitness equipment-->
+
+
+                <br>
+
+
+
+                <!--------------------footer-------------------------------------------------------->
+                <footer class="footer-bg text-white pt-5 pb-4" style="background:#000;">
+                    <div class="container">
+
+                        <div class="row">
+
+                            <!-- COLUMN 1 -->
+                            <div class="col-lg-3 col-md-6 col-12 mb-4 footer-col">
+                                <h3 class="fw-bold">PowerMax</h3>
+                                <p>
+                                    At PowerMax we are passionate about exercise and wellness.
+                                    Our mission is to improve lives by making fitness equipment
+                                    affordable and professional.
+                                </p>
+
+                                <a href="about.html" class="btn btn-outline-light btn-sm mt-2">Read More</a>
+
+                                <div class="d-flex gap-3 mt-3">
+                                    <img src="https://.placeholder.com/100x130" class="img-fluid rounded" alt="">
+                                    <img src="https://via.placeholder.com/100x130" class="img-fluid rounded" alt="">
+                                </div>
+                            </div>
+
+                            <!-- COLUMN 2 -->
+                            <div class="col-lg-3 col-md-6 col-6 mb-4 footer-col">
+                                <h5 class="fw-bold mb-3">Quick Links</h5>
+                                <ul class="list-unstyled footer-links">
+                                    <li><a href="home.html" class="text-white text-decoration-none">Home</a></li>
+                                    <li><a href="about.html" class="text-white text-decoration-none">About Us</a></li>
+                                    <li><a href="testimonials.html"
+                                            class="text-white text-decoration-none">Testimonials</a></li>
+                                    <li><a href="clients.html" class="text-white text-decoration-none">Our Clients</a>
+                                    </li>
+                                    <li><a href="gallery.html" class="text-white text-decoration-none">Gallery</a></li>
+                                    <li><a href="celebrities.html"
+                                            class="text-white text-decoration-none">Celebrities</a></li>
+                                    <li><a href="blog.html" class="text-white text-decoration-none">Blog</a></li>
+                                    <li><a href="contact.html" class="text-white text-decoration-none">Contact Us</a>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- COLUMN 3 -->
+                            <div class="col-lg-3 col-md-6 col-6 mb-4 footer-col">
+                                <h5 class="fw-bold mb-3">Shop By Category</h5>
+                                <ul class="list-unstyled footer-links">
+                                    <li><a href="#" class="text-white text-decoration-none">Commercial Gym Setup</a>
+                                    </li>
+                                    <li><a href="#" class="text-white text-decoration-none">Others</a></li>
+                                    <li><a href="#" class="text-white text-decoration-none">Treadmills</a></li>
+                                    <li><a href="#" class="text-white text-decoration-none">Strength</a></li>
+                                    <li><a href="#" class="text-white text-decoration-none">Weight Benches</a></li>
+                                    <li><a href="#" class="text-white text-decoration-none">Exercise Bikes</a></li>
+                                    <li><a href="#" class="text-white text-decoration-none">Elliptical Trainers</a></li>
+                                    <li><a href="#" class="text-white text-decoration-none">Multi Gyms</a></li>
+                                </ul>
+                            </div>
+
+                            <!-- COLUMN 4 -->
+                            <div class="col-lg-3 col-md-6 col-12 mb-4">
+                                <h5 class="fw-bold mb-3">Follow Us</h5>
+
+                                <div class="d-flex gap-3">
+                                    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png"
+                                            width="35" alt=""></a>
+                                    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png"
+                                            width="35" alt=""></a>
+                                    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png"
+                                            width="35" alt=""></a>
+                                    <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733553.png"
+                                            width="35" alt=""></a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </footer>
+
+
+
+
+                <!------------------------------- end footer----------------------------------------------------------->
+
+
+
+
+
+
+
+
+
+
+
+
+
+                <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+                    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+                    crossorigin="anonymous"></script>
+            </body>
+
+</html>
